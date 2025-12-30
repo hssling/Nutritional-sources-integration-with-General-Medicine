@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutritional Medicine Integration Interactive Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1, h2 {
+            color: #2E7D32;
+            text-align: center;
+        }
+        .module-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        .interactive-element {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .quiz-question {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .option {
+            display: block;
+            margin: 8px 0;
+            padding: 10px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .option:hover {
+            background: #e8f5e8;
+            border-color: #4CAF50;
+        }
+        .option.selected {
+            background: #4CAF50;
+            color: white;
+            border-color: #388E3C;
+        }
+        .option.correct {
+            background: #4CAF50;
+            color: white;
+            border-color: #388E3C;
+        }
+        .option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #d32f2f;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        .correct-feedback {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .incorrect-feedback {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #4CAF50;
+        }
+        .input-field {
+            display: inline-block;
+            width: 150px;
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .result-display {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .normal { background: #d4edda; color: #155724; }
+        .underweight { background: #fff3cd; color: #856404; }
+        .overweight { background: #ffeaa7; color: #d63031; }
+        .obese { background: #fab1a0; color: #e17055; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Learning: Nutritional Medicine Integration</h1>
+
+        <div class="module-section">
+            <h2>Module 1: Nutritional Assessment</h2>
+            <div class="calculator">
+                <h3>BMI Calculator</h3>
+                <p>Calculate Body Mass Index and nutritional status:</p>
+                <label>Height (cm): <input type="number" id="height" class="input-field" placeholder="170"></label>
+                <label>Weight (kg): <input type="number" id="weight" class="input-field" placeholder="70"></label>
+                <br>
+                <button onclick="calculateBMI()">Calculate BMI</button>
+                <div id="bmi-result" class="result-display" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="module-section">
+            <h2>Module 2: Disease-Specific Nutrition</h2>
+            <p>Select a disease to learn nutritional management:</p>
+
+            <div class="interactive-element">
+                <button onclick="showDiseaseInfo('diabetes')">Diabetes Mellitus</button>
+                <button onclick="showDiseaseInfo('cvd')">Cardiovascular Disease</button>
+                <button onclick="showDiseaseInfo('ckd')">Chronic Kidney Disease</button>
+                <button onclick="showDiseaseInfo('liver')">Liver Disease</button>
+
+                <div id="disease-info" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; display: none;">
+                    <h3 id="disease-title"></h3>
+                    <p id="disease-content"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="module-section">
+            <h2>Module 3: Deficiency Identification</h2>
+            <p>Match symptoms to nutritional deficiencies:</p>
+
+            <div class="interactive-element">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h4>Symptoms:</h4>
+                        <div class="symptom-item" draggable="true" id="symptom1">Angular cheilitis</div>
+                        <div class="symptom-item" draggable="true" id="symptom2">Night blindness</div>
+                        <div class="symptom-item" draggable="true" id="symptom3">Easy fatigue</div>
+                        <div class="symptom-item" draggable="true" id="symptom4">Bone pain</div>
+                    </div>
+                    <div>
+                        <h4>Deficiencies:</h4>
+                        <div class="deficiency-drop" id="drop1">Iron Deficiency</div>
+                        <div class="deficiency-drop" id="drop2">Vitamin A Deficiency</div>
+                        <div class="deficiency-drop" id="drop3">Vitamin D Deficiency</div>
+                        <div class="deficiency-drop" id="drop4">Vitamin B12 Deficiency</div>
+                    </div>
+                </div>
+
+                <button onclick="checkMatches()">Check Matches</button>
+                <div id="match-result" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+            </div>
+        </div>
+
+        <div class="module-section">
+            <h2>Module 4: Food-Drug Interactions</h2>
+            <div class="interactive-element">
+                <p>Select a medication to learn about food interactions:</p>
+                <select id="medication-select" onchange="showInteraction()">
+                    <option value="">Choose medication...</option>
+                    <option value="tetracycline">Tetracycline</option>
+                    <option value="warfarin">Warfarin</option>
+                    <option value="acei">ACE Inhibitors</option>
+                    <option value="metformin">Metformin</option>
+                </select>
+
+                <div id="interaction-info" style="margin-top: 15px; padding: 15px; background: #fff3cd; border-radius: 8px; display: none;">
+                    <h4>Food Interaction:</h4>
+                    <p id="interaction-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="module-section">
+            <h2>Module 5: Knowledge Assessment</h2>
+
+            <div class="quiz-question">
+                <h3>Question 1: What is the normal BMI range for adults?</h3>
+                <div class="option" onclick="selectOption(this, 'incorrect')">15-20 kg/m²</div>
+                <div class="option" onclick="selectOption(this, 'correct')">18.5-24.9 kg/m²</div>
+                <div class="option" onclick="selectOption(this, 'incorrect')">25-30 kg/m²</div>
+                <div class="option" onclick="selectOption(this, 'incorrect')">30-35 kg/m²</div>
+                <div class="feedback correct-feedback" id="feedback1">Correct! Normal BMI is 18.5-24.9 kg/m².</div>
+                <div class="feedback incorrect-feedback" id="feedback1-incorrect">Incorrect. Normal BMI range is 18.5-24.9 kg/m².</div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Question 2: Which vitamin deficiency causes night blindness?</h3>
+                <div class="option" onclick="selectOption(this, 'correct')">Vitamin A</div>
+                <div class="option" onclick="selectOption(this, 'incorrect')">Vitamin D</div>
+                <div class="option" onclick="selectOption(this, 'incorrect')">Vitamin B12</div>
+                <div class="option" onclick="selectOption(this, 'incorrect')">Vitamin C</div>
+                <div class="feedback correct-feedback" id="feedback2">Correct! Vitamin A deficiency causes night blindness.</div>
+                <div class="feedback incorrect-feedback" id="feedback2-incorrect">Incorrect. Night blindness is caused by Vitamin A deficiency.</div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Question 3: What is the RDA for protein in adults?</h3>
+                <div class="option" onclick="selectOption(this, 'incorrect')">0.5 g/kg</div>
+                <div class="option" onclick="selectOption(this, 'correct')">0.8 g/kg</div>
+                <div class="option" onclick="selectOption(this, 'incorrect')">1.2 g/kg</div>
+                <div class="option" onclick="selectOption(this, 'incorrect')">2.0 g/kg</div>
+                <div class="feedback correct-feedback" id="feedback3">Correct! RDA for protein is 0.8 g/kg body weight.</div>
+                <div class="feedback incorrect-feedback" id="feedback3-incorrect">Incorrect. RDA for protein is 0.8 g/kg body weight.</div>
+            </div>
+
+            <button onclick="checkAnswers()">Check Answers</button>
+        </div>
+    </div>
+
+    <script>
+        // BMI Calculator
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value) / 100;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const bmi = (weight / (height * height)).toFixed(1);
+            const resultDiv = document.getElementById('bmi-result');
+
+            let category = '';
+            let className = '';
+
+            if (bmi < 18.5) {
+                category = `Underweight (BMI: ${bmi})`;
+                className = 'underweight';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = `Normal weight (BMI: ${bmi})`;
+                className = 'normal';
+            } else if (bmi >= 25 && bmi < 30) {
+                category = `Overweight (BMI: ${bmi})`;
+                className = 'overweight';
+            } else {
+                category = `Obese (BMI: ${bmi})`;
+                className = 'obese';
+            }
+
+            resultDiv.textContent = category;
+            resultDiv.className = 'result-display ' + className;
+            resultDiv.style.display = 'block';
+        }
+
+        // Disease Information
+        const diseaseInfo = {
+            diabetes: {
+                title: "Nutrition in Diabetes",
+                content: "Carbohydrate counting (45-60% of calories), low glycemic index foods, high fiber intake (25-30g/day), small frequent meals, sugar restriction."
+            },
+            cvd: {
+                title: "Nutrition in Cardiovascular Disease",
+                content: "Mediterranean diet, saturated fat <7% of energy, sodium <2,000 mg/day, omega-3 fatty acids 1-2 g/day, increased fruits and vegetables."
+            },
+            ckd: {
+                title: "Nutrition in Chronic Kidney Disease",
+                content: "Protein restriction (0.6-0.8 g/kg in stages 3-5), phosphorus control (limit dairy), potassium management based on renal function, fluid restriction."
+            },
+            liver: {
+                title: "Nutrition in Liver Disease",
+                content: "Adequate protein (1.2-1.5 g/kg), salt restriction in ascites, vitamin supplementation for cholestasis, alcohol abstinence."
+            }
+        };
+
+        function showDiseaseInfo(disease) {
+            const info = diseaseInfo[disease];
+            document.getElementById('disease-title').textContent = info.title;
+            document.getElementById('disease-content').textContent = info.content;
+            document.getElementById('disease-info').style.display = 'block';
+        }
+
+        // Deficiency Matching (Simplified)
+        function checkMatches() {
+            const resultDiv = document.getElementById('match-result');
+            resultDiv.textContent = "Interactive matching would show correct/incorrect matches here. In a real implementation, this would track drag-and-drop accuracy.";
+            resultDiv.style.background = "#d1ecf1";
+            resultDiv.style.display = "block";
+        }
+
+        // Food-Drug Interactions
+        const interactions = {
+            tetracycline: "Avoid calcium-rich foods (dairy, fortified juices) - separate by 2 hours. Reduces antibiotic absorption.",
+            warfarin: "Maintain consistent vitamin K intake. Avoid large amounts of leafy greens which can alter anticoagulation.",
+            acei: "Limit potassium-rich foods (bananas, oranges, potatoes) to prevent hyperkalemia.",
+            metformin: "Avoid excessive alcohol consumption to prevent lactic acidosis."
+        };
+
+        function showInteraction() {
+            const med = document.getElementById('medication-select').value;
+            const infoDiv = document.getElementById('interaction-info');
+            const textDiv = document.getElementById('interaction-text');
+
+            if (med) {
+                textDiv.textContent = interactions[med];
+                infoDiv.style.display = 'block';
+            } else {
+                infoDiv.style.display = 'none';
+            }
+        }
+
+        // Quiz functionality
+        let selectedAnswers = {};
+
+        function selectOption(element, correctness) {
+            const questionDiv = element.parentElement;
+            const options = questionDiv.querySelectorAll('.option');
+
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const questionId = questionDiv.id || 'q' + Array.from(questionDiv.parentElement.children).indexOf(questionDiv);
+            selectedAnswers[questionId] = {element, correctness};
+        }
+
+        function checkAnswers() {
+            Object.keys(selectedAnswers).forEach(questionId => {
+                const {element, correctness} = selectedAnswers[questionId];
+                const feedbackId = 'feedback' + questionId.slice(-1);
+
+                if (correctness === 'correct') {
+                    element.classList.add('correct');
+                    document.getElementById(feedbackId).style.display = 'block';
+                } else {
+                    element.classList.add('incorrect');
+                    document.getElementById(feedbackId + '-incorrect').style.display = 'block';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
